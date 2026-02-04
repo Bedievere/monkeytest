@@ -1,0 +1,3 @@
+package streammgr
+
+import "errors"

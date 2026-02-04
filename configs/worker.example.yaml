@@ -1,0 +1,44 @@
+# Worker Configuration
+version: "1.0.0"
+debug: false
+
+# Node Identity
+node:
+  id: "worker-001"
+  hostname: "worker-001"
+  ip: "192.168.1.100"
+  cpu_cores: 16
+  memory_gb: 32
+  max_concurrent_tasks: 8
+
+# RabbitMQ
+rabbitmq:
+  url: "amqp://guest:guest@localhost:5672/"
+  node_events_queue: "manager.node.events"
+  task_events_queue: "manager.task.events"
+  reconnect_delay: 5s
+
+# FFmpeg
+ffmpeg:
+  path: "/usr/bin/ffmpeg"
+  nice_level: 0
+  log_level: "info"
+  log_output: "/var/log/worker/ffmpeg.log"
+
+# HLS Output
+hls:
+  segment_duration: 5
+  playlist_size: 5
+  output_dir: "/output/hls"
+
+# RTMP
+rtmp:
+  enabled: true
+  addr: "localhost:1935"
+  app: "live"
+
+# Logging
+logging:
+  level: "info"
+  format: "json"
+  output: "stdout"

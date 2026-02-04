@@ -1,0 +1,77 @@
+# Manager Configuration
+version: "1.0.0"
+debug: false
+
+# API Server
+api:
+  listen_addr: ":8080"
+  base_url: "http://localhost:8080"
+  cors_enabled: true
+
+# RabbitMQ
+rabbitmq:
+  url: "amqp://guest:guest@localhost:5672/"
+  node_events_queue: "manager.node.events"
+  task_events_queue: "manager.task.events"
+  reconnect_delay: 5s
+
+# PostgreSQL
+database:
+  host: "localhost"
+  port: 5432
+  database: "video_transcoding"
+  username: "postgres"
+  password: "postgres"
+  sslmode: "disable"
+  max_open_conns: 100
+  max_idle_conns: 10
+  conn_max_lifetime: 1h
+
+# Redis
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  pool_size: 10
+
+# Node Manager
+node_manager:
+  offline_threshold: 45
+  cpu_threshold: 85
+  memory_threshold: 90
+
+# Scheduler
+scheduler:
+  workers: 4
+  task_queue_size: 1000
+  task_timeout: 5m
+
+# Monitor
+monitor:
+  cpu_threshold: 80
+  latency_threshold: 2.0
+  stats_interval: 5s
+  history_size: 360
+
+# RTMP Server
+rtmp_server:
+  addr: "localhost:1935"
+  app: "live"
+
+# HLS Output
+hls:
+  segment_duration: 5
+  playlist_size: 5
+  retention_hours: 24
+  output_dir: "/output/hls"
+
+# Logging
+logging:
+  level: "info"
+  format: "json"
+  output: "stdout"
+
+# JWT
+jwt:
+  secret: "change-me-in-production"
+  expiry: 24h

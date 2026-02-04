@@ -79,19 +79,17 @@
 *.ear
 **/.gradle/
 
-# C/C++/Go/Rust
-*.o
-*.obj
-*.exe
-*.out
-*.app
-*.dll
-*.dylib
-*.so
-*.test
-**/target/
-**/go.work
-**/Cargo.lock
+# Go specific
+/vendor/
+/go.sum
+
+# Config files (keep examples)
+/configs/*.yaml
+!/configs/*.example.yaml
+
+# Output files
+/output/
+/hls/
 
 # Ruby
 *.gem

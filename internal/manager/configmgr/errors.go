@@ -1,0 +1,3 @@
+package configmgr
+
+import "errors"

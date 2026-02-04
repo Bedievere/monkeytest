@@ -1,0 +1,31 @@
+# Build stage
+FROM golang:1.21-alpine AS builder
+
+WORKDIR /app
+
+# Install dependencies
+RUN apk add --no-cache git ffmpeg
+
+# Copy go mod files
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Build worker
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o worker ./cmd/worker
+
+# Runtime stage
+FROM alpine:latest
+
+RUN apk --no-cache add ca-certificates tzdata ffmpeg
+
+WORKDIR /root/
+
+COPY --from=builder /app/worker .
+COPY --from=builder /app/configs ./configs
+
+EXPOSE 1935
+
+CMD ["./worker"]
